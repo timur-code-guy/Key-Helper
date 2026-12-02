@@ -21,7 +21,7 @@ enum Script {
 
 const MIN_CHARS: usize = 2;
 const MAX_CHARS: usize = 40;
-const MIN_SCORE: f32 = 0.6;
+const CONFIDENCE_THRESHOLD: f32 = 0.7;
 
 const RU_SINGLE: &[&str] = &["а", "в", "и", "к", "о", "с", "у", "я"];
 const EN_SINGLE: &[&str] = &["a", "i"];
@@ -91,7 +91,7 @@ pub fn evaluate(typed: &str, converted: &str, source: Language, target: Language
             return Verdict::Keep;
         }
         let dict = dict_for(target_script, target);
-        return if score(converted, dict) >= MIN_SCORE {
+        return if score(converted, dict) >= CONFIDENCE_THRESHOLD {
             Verdict::Convert
         } else {
             Verdict::Keep
@@ -116,7 +116,7 @@ pub fn evaluate(typed: &str, converted: &str, source: Language, target: Language
     let converted_letters = letters_of(converted);
     let cyrillic_to_latin = source_script == Script::Cyrillic && target_script == Script::Latin;
 
-    if target_score >= MIN_SCORE
+    if target_score >= CONFIDENCE_THRESHOLD
         && (target_score > source_score
             || (!cyrillic_to_latin
                 && target_score == source_score

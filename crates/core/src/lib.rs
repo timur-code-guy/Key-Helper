@@ -1,3 +1,4 @@
+mod bloom;
 mod detect;
 mod dict;
 
